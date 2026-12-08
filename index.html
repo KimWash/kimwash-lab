@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KimWash Lab — 웹 · 앱 · AI 자동화 외주</title>
+<meta name="description" content="실서비스를 운영해 본 개발자가 웹, 앱, AI 자동화를 끝까지 책임집니다.">
+<meta property="og:title" content="KimWash Lab — 웹 · 앱 · AI 자동화">
+<meta property="og:description" content="월 2,000명 서비스 개발자 · React · React Native · Python · Claude Code">
+<meta property="og:image" content="img/og.png">
+<style>
+  :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --brand: #4f46e5; --bg: #f8fafc; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: var(--ink); line-height: 1.6; word-break: keep-all; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { position: sticky; top: 0; background: rgba(255,255,255,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); z-index: 10; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-weight: 900; letter-spacing: -.02em; }
+  .logo span { color: var(--brand); }
+  nav a { margin-left: 20px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  .lang { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 12px; margin-left: 20px; cursor: pointer; font-size: 13px; }
+  .hero { padding: 96px 0 72px; background: radial-gradient(circle at 80% 0%, #e0e7ff, transparent 50%), #fff; }
+  .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.2; font-weight: 900; letter-spacing: -.03em; }
+  .hero p { font-size: 20px; color: var(--muted); margin-top: 20px; max-width: 640px; }
+  .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 12px; text-decoration: none; font-weight: 700; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); background: #fff; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 56px; }
+  .nums div { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: #fff; }
+  .nums b { display: block; font-size: 28px; color: var(--brand); font-weight: 900; }
+  .nums span { font-size: 14px; color: var(--muted); }
+  section { padding: 80px 0; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 8px; }
+  .lead { color: var(--muted); margin-bottom: 36px; }
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .svc { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+  .svc .k { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: .06em; }
+  .svc h3 { font-size: 22px; margin: 6px 0 10px; }
+  .svc p { color: var(--muted); font-size: 15px; }
+  .svc .price { margin-top: 14px; font-weight: 700; font-size: 15px; }
+  .proj { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; margin-bottom: 72px; }
+  .proj:nth-child(even) .media { order: 2; }
+  .media img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 20px 40px rgba(15,23,42,.08); display: block; }
+  .media.phones { display: flex; gap: 14px; justify-content: center; }
+  .media.phones img { width: 44%; border-radius: 22px; border: 6px solid var(--ink); }
+  .proj .tag { font-size: 13px; color: var(--brand); font-weight: 700; }
+  .proj h3 { font-size: 26px; margin: 4px 0 12px; letter-spacing: -.02em; }
+  .proj ul { padding-left: 18px; color: var(--muted); }
+  .proj li { margin-bottom: 6px; }
+  .proj .stack { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj .stack span { font-size: 12px; background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 3px 10px; }
+  .card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card-row .svc b { display: block; font-size: 30px; color: #047857; font-weight: 900; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; }
+  .steps div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .steps div::before { counter-increment: s; content: 'STEP ' counter(s); font-size: 12px; font-weight: 700; color: var(--brand); }
+  .steps h4 { font-size: 19px; margin: 4px 0; }
+  .steps p { font-size: 14px; color: var(--muted); }
+  .contact { text-align: center; }
+  .contact .cta { justify-content: center; }
+  footer { padding: 32px 0; color: var(--muted); font-size: 13px; text-align: center; border-top: 1px solid var(--line); }
+  .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  html[lang=ko] [data-en], html[lang=en] [data-ko] { display: none !important; }
+  @media (max-width: 760px) {
+    nav a { display: none; }
+    .nums, .services, .card-row, .steps { grid-template-columns: 1fr 1fr; }
+    .proj { grid-template-columns: 1fr; }
+    .proj:nth-child(even) .media { order: 0; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">KimWash <span>Lab</span></div>
+  <div style="display:flex;align-items:center">
+    <nav><a href="#services"><span data-ko>서비스</span><span data-en>Services</span></a><a href="#work"><span data-ko>작업</span><span data-en>Work</span></a><a href="#contact"><span data-ko>문의</span><span data-en>Contact</span></a></nav>
+    <button class="lang" onclick="document.documentElement.lang = document.documentElement.lang === 'ko' ? 'en' : 'ko'">KO / EN</button>
+  </div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 data-ko>사람들이 실제로 쓰는 서비스를<br>만들어 온 개발자입니다</h1>
+  <h1 data-en>I build products<br>people actually use</h1>
+  <p data-ko>웹 · 앱 · AI 자동화를 기획부터 배포까지 혼자 끝낼 수 있습니다. 범위는 글로 정하고, 진행은 자주 보여 드립니다.</p>
+  <p data-en>Web, mobile, and AI automation — from scope to deployment. Clear scope in writing, frequent progress updates.</p>
+  <div class="cta">
+    <a class="btn primary" href="#contact"><span data-ko>프로젝트 문의</span><span data-en>Start a project</span></a>
+    <a class="btn ghost" href="#work"><span data-ko>작업 보기</span><span data-en>See my work</span></a>
+  </div>
+  <div class="nums">
+    <div><b>2,000+</b><span data-ko>월 순접속 대학 앱 개발</span><span data-en>monthly users on my campus app</span></div>
+    <div><b>200K</b><span data-ko>AI로 분류한 기업 문서</span><span data-en>enterprise docs classified by AI</span></div>
+    <div><b>6<span data-ko>년</span><span data-en> yrs</span></b><span data-ko>서비스 개발·운영</span><span data-en>building and running products</span></div>
+    <div><b>2</b><span data-ko>학기 AI 활용 튜터</span><span data-en>semesters teaching AI tools</span></div>
+  </div>
+</div></div>
+
+<section id="services" class="alt"><div class="wrap">
+  <h2 data-ko>할 수 있는 일</h2><h2 data-en>Services</h2>
+  <p class="lead" data-ko>작게 시작해서 필요한 만큼 키웁니다.</p><p class="lead" data-en>Start small, grow as needed.</p>
+  <div class="services">
+    <div class="svc"><div class="k">WEB</div>
+      <h3 data-ko>반응형 웹 · 관리자 페이지</h3><h3 data-en>Websites & admin dashboards</h3>
+      <p data-ko>소개 페이지부터 엑셀을 대신할 관리자 페이지까지. SEO와 링크 미리보기 기본 적용.</p><p data-en>From landing pages to dashboards that replace spreadsheets. SEO and link previews included.</p>
+      <div class="price" data-ko>25만 원부터</div><div class="price" data-en>From $150</div></div>
+    <div class="svc"><div class="k">MOBILE</div>
+      <h3 data-ko>웹사이트 → iOS·안드로이드 앱</h3><h3 data-en>Website → iOS & Android app</h3>
+      <p data-ko>Expo로 앱 두 벌을 한 번에. 푸시 알림, 스토어 등록, 심사 대응까지.</p><p data-en>One Expo codebase for both stores, with push notifications, store submission, and review support.</p>
+      <div class="price" data-ko>59만 원부터</div><div class="price" data-en>From $350</div></div>
+    <div class="svc"><div class="k">AUTOMATION</div>
+      <h3 data-ko>문서 · 엑셀 업무 자동화</h3><h3 data-en>Document & spreadsheet automation</h3>
+      <p data-ko>OCR + AI로 분류·이름 정리·데이터 추출. AI가 제안하고 사람이 확정하는 구조.</p><p data-en>OCR + AI to sort, rename, and extract. AI suggests, a person approves.</p>
+      <div class="price" data-ko>9.9만 원부터</div><div class="price" data-en>From $60</div></div>
+    <div class="svc"><div class="k">AI AGENT</div>
+      <h3 data-ko>Claude Code AI 비서 세팅</h3><h3 data-en>Claude Code assistant setup</h3>
+      <p data-ko>제가 매일 쓰는 구성 그대로. MCP로 노션·드라이브 연결, 정해진 시간 자동 실행.</p><p data-en>The same setup I use daily: MCP connections to Notion and Drive, plus scheduled automations.</p>
+      <div class="price" data-ko>1.9만 원부터</div><div class="price" data-en>From $25</div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2 data-ko>작업</h2><h2 data-en>Selected work</h2>
+  <p class="lead" data-ko>고객사 이름은 공개하지 않습니다.</p><p class="lead" data-en>Client names are kept confidential.</p>
+
+  <div class="proj">
+    <div class="media phones"><img src="img/app-bus.png" alt=""><img src="img/app-timetable.png" alt=""></div>
+    <div>
+      <div class="tag" data-ko>대학 종합정보 앱 · 웹·앱 담당</div><div class="tag" data-en>Campus super-app · web & mobile</div>
+      <h3 data-ko>월 2,000명이 쓰는 앱을 웹뷰에서 네이티브 셸로</h3><h3 data-en>From WebView wrapper to native shell, 2,000+ monthly users</h3>
+      <ul data-ko>
+        <li>웹 화면 + React Native 셸 하이브리드, 타입 안전한 앱↔웹 브릿지</li>
+        <li>푸시 성공률 34.9% 장애의 원인을 실패 로그 6,648건으로 찾아 복구</li>
+        <li>App Store 심사 거절(1.2) 대응 — 신고·차단·관리자 큐 구현</li>
+      </ul>
+      <ul data-en>
+        <li>Hybrid web + React Native shell with a typed app↔web bridge</li>
+        <li>Traced a push outage (34.9% delivery) through 6,648 failure logs and fixed the root cause</li>
+        <li>Resolved an App Store rejection (Guideline 1.2) with reporting, blocking, and a moderation queue</li>
+      </ul>
+      <div class="stack"><span>React</span><span>React Native</span><span>Expo</span><span>Spring Boot</span><span>FCM</span></div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="media"><img src="img/admin-dashboard.png" alt=""></div>
+    <div>
+      <div class="tag" data-ko>소개팅 앱 2종 · 1인 개발</div><div class="tag" data-en>Two dating apps · solo build</div>
+      <h3 data-ko>앱 + 관리자 웹 + 서버리스 백엔드</h3><h3 data-en>App, admin web, and serverless backend</h3>
+      <ul data-ko>
+        <li>회원·매칭·신고·푸시·결제·통계를 다루는 관리자 대시보드</li>
+        <li>인앱결제 영수증 서버 검증, Firestore 트랜잭션 매칭</li>
+        <li>Feature-Sliced Design으로 기능 단위 구조화</li>
+      </ul>
+      <ul data-en>
+        <li>Admin dashboard for members, matching, reports, push, payments, and analytics</li>
+        <li>Server-side in-app purchase verification and transactional matching</li>
+        <li>Feature-Sliced Design architecture</li>
+      </ul>
+      <div class="stack"><span>Next.js</span><span>Expo</span><span>Firebase</span><span>Tailwind</span></div>
+      <p class="note" data-ko>※ 화면은 데모 데이터입니다.</p><p class="note" data-en>* Screens show demo data.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2 data-ko>대기업 문서 자동화</h2><h2 data-en>Enterprise document automation</h2>
+  <p class="lead" data-ko>법무 부서 인턴 — 스캔 문서 약 20만 건의 OCR + AI 분류 파이프라인을 개선했습니다.</p>
+  <p class="lead" data-en>Legal department internship — improved an OCR + AI pipeline over ~200,000 scanned documents.</p>
+  <div class="card-row">
+    <div class="svc"><b data-ko>20만 건</b><b data-en>200K</b><p data-ko>폴더 단위로만 되던 처리를 한 번에 완주</p><p data-en>Processed in one run instead of folder by folder</p></div>
+    <div class="svc"><b data-ko>2.5배</b><b data-en>2.5×</b><p data-ko>실측으로 병목을 찾아 처리 속도 향상</p><p data-en>Faster throughput by measuring the real bottleneck</p></div>
+    <div class="svc"><b>-50%</b><p data-ko>배치 처리로 AI 호출 비용 절감</p><p data-en>Lower AI cost with batch processing</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-ko>일하는 방식</h2><h2 data-en>How I work</h2>
+  <p class="lead" data-ko>범위가 분명해야 결과도 분명합니다.</p><p class="lead" data-en>Clear scope, clear results.</p>
+  <div class="steps">
+    <div><h4 data-ko>상담</h4><h4 data-en>Talk</h4><p data-ko>원하는 것과 일정을 듣습니다</p><p data-en>Goals and timeline</p></div>
+    <div><h4 data-ko>견적</h4><h4 data-en>Scope</h4><p data-ko>범위·금액·수정 횟수를 글로 정리</p><p data-en>Scope, price, and revisions in writing</p></div>
+    <div><h4 data-ko>작업</h4><h4 data-en>Build</h4><p data-ko>중간 결과를 자주 공유</p><p data-en>Frequent progress updates</p></div>
+    <div><h4 data-ko>납품</h4><h4 data-en>Deliver</h4><p data-ko>소스코드 + 안내서 + 2주 무상 수정</p><p data-en>Source code, docs, 2 weeks of fixes</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="alt contact"><div class="wrap">
+  <h2 data-ko>프로젝트 문의</h2><h2 data-en>Let's work together</h2>
+  <p class="lead" data-ko>아래 플랫폼에서 안전하게 결제하고 진행할 수 있습니다.</p><p class="lead" data-en>Hire me safely through these platforms.</p>
+  <div class="cta">
+    <a class="btn primary" href="#" data-ko>크몽에서 보기</a>
+    <a class="btn primary" href="#" data-en>Fiverr</a>
+    <a class="btn ghost" href="#" data-en>Upwork</a>
+    <a class="btn ghost" href="https://github.com/KimWash">GitHub</a>
+  </div>
+</div></section>
+
+<footer>© 2026 KimWash Lab</footer>
+</body>
+</html>
